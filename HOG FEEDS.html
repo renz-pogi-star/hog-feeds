@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hog Feeds</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+      <h1>De Roxas Hog Feeds Borrowing and Payment Tracking</h1>
+
+    <main> 
+        <div class="product-card">
+            <img src="https://placehold.co/200x180/E5E7EB/4B5563?text=Breeder+Mash" alt="Master Mix Hog Breeder Mash">
+            <div class="mastermix-breeder">
+                <h4>Master Mix Hog Breeder Mash </h4>
+                <p class="price">₱1200</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="Master Mix Hog Starter Mash">
+            <div class="mastermix-starter">
+                <h4>Master Mix Hog Starter Mash</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="Master Mix Hog Grower Mash">
+            <div class="mastermix-grower">
+                <h4>Master Mix Hog Grower Mash</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="Emmanuel Hog Starter">
+            <div class="emmanuel-starter">
+                <h4>Emmanuel Hog Starter</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            
+            <img src="https://placehold.co/200x180/E5E7EB/4B5563?text=Emmanuel+Grower" alt="Emmanuel Hog Grower">
+            <div class="emmanuel-grower">
+                <h4>Emmanuel Hog Grower</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="Emmanuel Hog Breeder">
+            <div class="emmanuel-breeder">
+                <h4>Emmanuel Hog Breeder</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="Emmanuel Hog Lactating Mash">
+            <div class="emmanuel-lactating">
+                <h4>Emmanuel Hog Lactating Mash</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/200x180" alt="New Hope Hog Free Starter">
+            <div class="newhope-starter">
+                <h4>New Hope Hog Free Starter</h4>
+                <p class="price">₱1,040</p>
+                <label>Quantity:</label>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="add-cart">Add to Cart 🛒</button>
+            </div>
+        </div>
+    </main>
+
+
+    <div class="buttons">
+        <a href="register.html">REGISTER </a>
+        <a href="login.html">LOGIN </a>
+        <a href="#">ABOUT US </a>
+    </div>
+
+    <div class="vehicle">
+        <label>Select Vehicle:</label>
+        <select class="vehicle-select">
+            <option value="tricycle">Tricycle (₱10 Per Sack)</option>
+            <option value="pickup">Pick-up (₱20 Per Sack)</option>
+            <option value="truck">Truck (₱25 Per Sack)</option>
+        </select>
+    </div>
+
+    
+    <div class="bottom-nav">
+       <button class="home-button">🏠 Home</button>
+        
+        <button class="cart-button">🛒 Cart</button> 
+        <button>✏️ Edit Order</button>
+    </div>
+
+    <!-- 1. CART/CHECKOUT MODAL -->
+    <div id="cartModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h3 id="modalTitle" style="color:gold;">🧾 YOUR CART:</h3>
+        <div id="modalSummaryContent"></div>
+        <button id="orderNowButton">Order Now</button>
+      </div>
+    </div>
+    
+    <!-- 2. CONFIRMATION MODAL -->
+    <div id="confirmationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button conf-close">&times;</span>
+        <h3 id="confModalTitle" style="color:gold;">Message</h3>
+        <p id="confModalMessage" style="margin-bottom: 20px;"></p>
+        <button id="confirmButton">OK</button>
+      </div>
+    </div>
+
+    <!-- 3. NEW: PAYMENT MODAL (Para sa pagpili ng payment method) -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button payment-close">&times;</span>
+            <h3 style="color:gold;">💳 Choose Payment Method</h3>
+            <p style="margin-bottom: 20px;">Please select your preferred payment option:</p>
+            
+            <button class="payment-option-button" data-method="Cash">Cash</button>
+            <button class="payment-option-button" data-method="Gcash" style="background-color: #0076a8;">Gcash</button>
+            <button class="payment-option-button" data-method="Credit Card" style="background-color: #3b5998;">Credit Card / Debit Card</button>
+        </div>
+    </div>
+
+
+    <script>
+        let isRegistered = localStorage.getItem("isRegistered") === "true";
+        const cart = [];
+
+        // --- MODAL ELEMENTS ---
+        const cartModal = document.getElementById("cartModal");
+        const cartCloseButton = cartModal.querySelector(".close-button");
+        const orderNowButton = document.getElementById("orderNowButton");
+        const modalSummaryContent = document.getElementById("modalSummaryContent");
+        
+        const confirmationModal = document.getElementById("confirmationModal");
+        const confModalTitle = document.getElementById("confModalTitle");
+        const confModalMessage = document.getElementById("confModalMessage");
+        const confirmButton = document.getElementById("confirmButton");
+        const confCloseButton = document.querySelector(".conf-close");
+        
+        // NEW: Payment Modal Elements
+        const paymentModal = document.getElementById("paymentModal");
+        const paymentCloseButton = document.querySelector(".payment-close");
+        const paymentOptionButtons = document.querySelectorAll(".payment-option-button");
+
+        // --- GENERIC MESSAGE FUNCTION (Replaces alert/confirm) ---
+        function showMessage(title, message, isError = false) {
+            confModalTitle.innerText = title;
+            confModalMessage.innerText = message;
+            confModalTitle.style.color = isError ? 'gold' : 'gold'; 
+            confirmationModal.style.display = "block";
+        }
+
+        // --- ADD TO CART LOGIC ---
+        const addCartButtons = document.querySelectorAll(".add-cart");
+        addCartButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                
+                if (!isRegistered) {
+                    showMessage("Registration Required", "⚠️ You must REGISTER first before adding to cart!", true);
+                    return;
+                }
+
+                const productCard = button.closest(".product-card");
+                const productName = productCard.querySelector("h4").innerText.trim();
+                const priceText = productCard.querySelector(".price").innerText.replace("₱", "").replace(",", "");
+                const price = parseFloat(priceText);
+                const qtyInput = productCard.querySelector(".qty-input");
+                const quantity = qtyInput ? parseInt(qtyInput.value) : 1;
+
+                const existingItem = cart.find(item => item.name === productName);
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({ name: productName, price, quantity });
+                }
+
+                showMessage("Success", `✅ Added ${quantity} × ${productName} to cart!`);
+            });
+        });
+
+        // --- CART SUMMARY LOGIC ---
+        const cartButton = document.querySelector(".bottom-nav .cart-button");
+
+        cartButton.addEventListener("click", () => {
+            if (!isRegistered) {
+                showMessage("Registration Required", "⚠️ Please REGISTER first before viewing your cart!", true);
+                return;
+            }
+
+            if (cart.length === 0) {
+                showMessage("Cart Empty", "🛒 Your cart is empty!");
+                return;
+            }
+
+            const vehicleSelect = document.querySelector(".vehicle-select");
+            const vehicle = vehicleSelect.value;
+
+            const deliveryRate = {
+                tricycle: 10,
+                pickup: 20,
+                truck: 25
+            }[vehicle] || 0; 
+
+            let summary = "";
+            let subtotal = 0;
+            let totalDelivery = 0;
+            let totalQuantity = 0;
+
+            cart.forEach(item => {
+                const totalItem = item.price * item.quantity;
+                const itemDelivery = deliveryRate * item.quantity;
+                subtotal += totalItem;
+                totalDelivery += itemDelivery;
+                totalQuantity += item.quantity;
+
+                summary += `${item.name}\n`;
+                summary += `  ₱${item.price.toLocaleString()} × ${item.quantity} = ₱${totalItem.toLocaleString()}\n`;
+                summary += `  🚚 Delivery (${vehicle}, ${item.quantity} sack/s): ₱${itemDelivery.toLocaleString()}\n\n`;
+            });
+
+            const total = subtotal + totalDelivery;
+
+            summary += `-----------------------------------\n`;
+            summary += `Total Sacks Ordered: ${totalQuantity}\n`;
+            summary += `Subtotal: ₱${subtotal.toLocaleString()}\n`;
+            summary += `Total Delivery: ₱${totalDelivery.toLocaleString()}\n`;
+            summary += `Date of Delivery: Estimated 1-2 Days\n`;
+            summary += `TOTAL: ₱${total.toLocaleString()}\n`;
+
+            modalSummaryContent.innerText = summary;
+            cartModal.style.display = "block"; 
+        });
+
+
+        // --- MODAL CONTROLS ---
+
+        // Close main cart modal
+        cartCloseButton.onclick = function() {
+            cartModal.style.display = "none";
+        }
+
+        // Close confirmation modal
+        confirmButton.onclick = function() {
+            confirmationModal.style.display = "none";
+        }
+        confCloseButton.onclick = function() {
+            confirmationModal.style.display = "none";
+        }
+        
+        // NEW: Close payment modal
+        paymentCloseButton.onclick = function() {
+            paymentModal.style.display = "none";
+        }
+
+        // --- ORDER NOW BUTTON LOGIC (STEP 1: Show Payment Choices) ---
+        orderNowButton.onclick = function() {
+            cartModal.style.display = "none"; // Isara ang cart summary
+            paymentModal.style.display = "block"; // Buksan ang payment choice modal
+        }
+
+        // --- PAYMENT OPTION SELECTION (STEP 2: Finalize Order) ---
+        paymentOptionButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const method = button.getAttribute("data-method");
+                
+                // 1. Show Success Message
+                showMessage("Order Confirmation", `🎉 Your order has been placed successfully using ${method}! We will contact you soon.`);
+                
+                // 2. Reset Cart 
+                cart.length = 0; 
+
+                // 3. Close Modals
+                paymentModal.style.display = "none";
+            });
+        });
+        
+        // --- GLOBAL WINDOW CLICK CLOSE ---
+        window.onclick = function(event) {
+            if (event.target == cartModal) {
+                cartModal.style.display = "none";
+            }
+            if (event.target == confirmationModal) {
+                confirmationModal.style.display = "none";
+            }
+            if (event.target == paymentModal) { 
+                paymentModal.style.display = "none";
+            }
+        }
+
+       
+        const registerButton = document.querySelector('.buttons a[href="register.html"]');
+
+        if (registerButton) {
+            registerButton.addEventListener("click", () => {
+                localStorage.setItem("isRegistered", "false"); 
+            });
+        }
+      
+const homeButton = document.querySelector(".bottom-nav .home-button");
+
+if (homeButton) {
+    homeButton.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth' 
+        });
+    });
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+/* HOG FEEDS */
+
+        body {
+            
+            margin: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background: linear-gradient(to right, navy, gold);
+            color: white;
+            text-align: center;
+           
+            padding-top: 70px; 
+            padding-bottom: 70px; 
+            min-height: 100vh;
+            display: block; 
+        }
+
+        h1 {
+            margin: 0 0 20px 0; 
+            color: #ffffff;
+            font-size: 2em;
+            padding-top: 20px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        
+        .vehicle {
+            text-align: center;
+            position: fixed;
+            bottom: 55px; 
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background-color: rgba(255, 204, 0, 0.9);
+            padding: 8px 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            color: black;
+        }
+        .vehicle-select {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid navy;
+            margin-left: 10px;
+            color: navy;
+            font-weight: bold;
+        }
+        
+        /* Fixed Top Buttons */
+        .buttons {
+            text-align: center;
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            /* Added background for visibility */
+            background-color: rgba(255, 204, 0, 0.9);
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            background-color: navy;
+            color: yellow;
+            font-weight: bold;
+            padding: 1px 6px;
+            border-radius: 8px;
+            margin: 5px;
+            display: inline-block;
+            border: 2px solid yellow;
+            transition: all 0.3s ease;
+        }
+
+        .buttons a:hover {
+            background-color: yellow;
+            color: navy;
+            border: 2px solid navy;
+        }
+
+        /* Product Grid container - Changed from div to <main> */
+        main {
+            width: 90%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* dalawang column */
+            gap: 20px; /* pagitan ng mga card */
+            margin: 30px auto;
+        }
+
+        /* Product card design */
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            display: flex; /* Kept flex for vertical alignment inside card */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            max-width: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            /* Placeholder styling for local/broken images */
+            background-color: #E5E7EB; 
+        }
+
+        .product-card h4 {
+            margin: 10px 0 5px;
+            color: #fff;
+        }
+
+        .price {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .qty-input {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            margin: 0 5px;
+            color: navy;
+        }
+
+        .add-cart {
+            background-color: #001f7f;
+            color: yellow;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .add-cart:hover {
+            background-color: yellow;
+            color: #001f7f;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: navy;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 5px 0; /* Adjusted padding */
+            height: 50px; /* Increased height for tap targets */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .bottom-nav button {
+            background: none;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 10px; /* Added padding for better tap targets */
+            font-size: 1.1em;
+        }
+
+        .bottom-nav button:hover {
+            color: yellow;
+        }
+
+        /* --- Custom Modal Styles (Adapted to Navy/Gold Theme) --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 10000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6); 
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-content {
+            background-color: navy; 
+            color: white; 
+            margin: 10% auto; 
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            border: 3px solid gold; 
+        }
+
+        /* Confirmation Modal Specific Styles (smaller and centered) */
+        #confirmationModal .modal-content {
+            margin: 25% auto;
+            max-width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .close-button {
+            color: gold; 
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modalSummaryContent {
+            white-space: pre-wrap;
+            text-align: left;
+            line-height: 1.5;
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid gold; 
+            background-color: rgba(255, 255, 255, 0.1); 
+            color: yellow; 
+            font-family: monospace; 
+        }
+
+        #orderNowButton, #confirmButton {
+            background-color: gold; 
+            color: navy; 
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        #orderNowButton:hover, #confirmButton:hover {
+            background-color: white; 
+        }
+
+        .payment-option-button {
+            background-color: #001f7f;
+            color: white;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: 2px solid gold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .payment-option-button:hover {
+            background-color: gold;
+            color: navy;
+            transform: translateY(-2px);
+        }
+
+   /* Register*/
+.registerbody {
+    background: linear-gradient(to right, navy, gold, navy);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 50px 20px;
+}
+
+/* ===== Container Style ===== */
+.form-container {
+    background-color: rgba(250, 250, 250, 0.85);
+    width: 450px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px gold;
+    text-align: left;
+}
+
+/* ===== Titles ===== */
+h2 {
+    color: navy;
+    text-align: center;
+    margin-bottom: 15px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+   font-size: 1.2em;
+}
+
+fieldset {
+    border: 2px solid navy;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+legend {
+    color: navy;
+    font-weight: bold;
+    font-size: 1.2em;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: navy;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+button {
+   background-color: navy;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: purple;
+    color: navy;
+}
+ 
+
+
